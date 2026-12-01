@@ -1,0 +1,549 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GR N. SAGABAY | Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f3f1e9;
+    color: #263b32;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    border-bottom: 1px solid #d9ddd2;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav ul {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
+
+nav a {
+    text-decoration: none;
+    color: #263b32;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: #8a9d72;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 570px;
+    padding: 100px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+}
+
+.hero-text {
+    max-width: 600px;
+}
+
+.small-title {
+    color: #879773;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(45px, 7vw, 85px);
+    line-height: 1.05;
+    margin: 25px 0;
+    font-weight: normal;
+}
+
+.hero h1 span {
+    color: #879773;
+    font-style: italic;
+}
+
+.hero p {
+    color: #68766b;
+    line-height: 1.9;
+    max-width: 450px;
+    font-size: 15px;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 28px;
+    background: #344e40;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.hero-btn:hover {
+    background: #879773;
+}
+
+/* PROFILE DESIGN */
+
+.profile-box {
+    width: 290px;
+    height: 370px;
+    background: #dce2d3;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-box::before {
+    content: "";
+    position: absolute;
+    width: 85%;
+    height: 85%;
+    border: 1px solid #829276;
+}
+
+.profile-box span {
+    font-family: Georgia, serif;
+    font-size: 85px;
+    color: #526b56;
+}
+
+/* SECTIONS */
+
+section {
+    padding: 90px 10%;
+}
+
+.section-label {
+    color: #879773;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-family: Georgia, serif;
+    font-size: 43px;
+    font-weight: normal;
+    margin-bottom: 35px;
+}
+
+/* ABOUT */
+
+.about {
+    background: #e6e9df;
+}
+
+.about-content {
+    max-width: 750px;
+    color: #657269;
+    line-height: 2;
+    font-size: 16px;
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.skill {
+    background: #e7e9df;
+    padding: 30px;
+    border-bottom: 3px solid #879773;
+    transition: .3s;
+}
+
+.skill:hover {
+    transform: translateY(-7px);
+}
+
+.skill h3 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.skill p {
+    color: #788276;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* PROJECTS */
+
+.projects {
+    background: #e6e9df;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project {
+    background: #f7f6f0;
+    padding: 35px;
+    min-height: 210px;
+    transition: .3s;
+}
+
+.project:hover {
+    transform: translateY(-5px);
+}
+
+.project small {
+    color: #879773;
+    letter-spacing: 2px;
+}
+
+.project h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin: 20px 0 12px;
+}
+
+.project p {
+    font-size: 14px;
+    color: #788276;
+    line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+}
+
+.contact p {
+    color: #788276;
+    line-height: 1.8;
+}
+
+.contact-links {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.contact-links a {
+    padding: 13px 22px;
+    border: 1px solid #879773;
+    color: #344e40;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.contact-links a:hover {
+    background: #344e40;
+    color: white;
+}
+
+footer {
+    background: #344e40;
+    color: #e8ebdf;
+    padding: 25px;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* MOBILE */
+
+@media(max-width: 768px) {
+    nav {
+        padding: 20px 6%;
+    }
+
+    nav ul {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 75px 7%;
+    }
+
+    .hero p {
+        margin: auto;
+    }
+
+    .profile-box {
+        width: 240px;
+        height: 290px;
+    }
+
+    section {
+        padding: 70px 7%;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="logo">GR.</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+
+    <div class="hero-text">
+        <div class="small-title">
+            WELCOME TO MY PORTFOLIO
+        </div>
+
+        <h1>
+            Hello, I'm<br>
+            GR N. <span>Sagabay.</span>
+        </h1>
+
+        <p>
+            An Information Technology student with a passion
+            for technology, creativity, and discovering new
+            possibilities through web development.
+        </p>
+
+        <a href="#projects" class="hero-btn">
+            EXPLORE MY WORK →
+        </a>
+    </div>
+
+    <div class="profile-box">
+        <span>GR.</span>
+    </div>
+
+</div>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <div class="section-label">01 — WHO I AM</div>
+
+    <h2 class="section-title">A little about me.</h2>
+
+    <div class="about-content">
+        <p>
+            My name is GR N. Sagabay. I am an Information
+            Technology student who enjoys learning about
+            computers, web technologies, and digital
+            innovation.
+        </p>
+
+        <br>
+
+        <p>
+            I believe that learning is a continuous journey.
+            Every project gives me an opportunity to improve
+            my skills, explore creative ideas, and become
+            better at what I do.
+        </p>
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <div class="section-label">02 — WHAT I DO</div>
+
+    <h2 class="section-title">My Skills.</h2>
+
+    <div class="skills-grid">
+
+        <div class="skill">
+            <h3>01. HTML</h3>
+            <p>
+                Creating the structure and content
+                of modern websites.
+            </p>
+        </div>
+
+        <div class="skill">
+            <h3>02. CSS</h3>
+            <p>
+                Designing website layouts, colors,
+                and responsive interfaces.
+            </p>
+        </div>
+
+        <div class="skill">
+            <h3>03. JavaScript</h3>
+            <p>
+                Learning to make websites interactive
+                and functional.
+            </p>
+        </div>
+
+        <div class="skill">
+            <h3>04. Python</h3>
+            <p>
+                Exploring programming logic and
+                problem-solving.
+            </p>
+        </div>
+
+        <div class="skill">
+            <h3>05. Networking</h3>
+            <p>
+                Understanding computer networks
+                and connectivity.
+            </p>
+        </div>
+
+        <div class="skill">
+            <h3>06. Creativity</h3>
+            <p>
+                Turning ideas into useful and
+                meaningful digital projects.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section class="projects" id="projects">
+
+    <div class="section-label">03 — SELECTED WORK</div>
+
+    <h2 class="section-title">Things I've explored.</h2>
+
+    <div class="project-grid">
+
+        <div class="project">
+            <small>PROJECT 01</small>
+            <h3>Personal Portfolio</h3>
+            <p>
+                A personal website that introduces my
+                background, skills, and experiences.
+            </p>
+        </div>
+
+        <div class="project">
+            <small>PROJECT 02</small>
+            <h3>Seasonal Crop Guide</h3>
+            <p>
+                A web-based concept that helps farmers
+                learn about suitable seasonal crops.
+            </p>
+        </div>
+
+        <div class="project">
+            <small>PROJECT 03</small>
+            <h3>Academic Monitoring</h3>
+            <p>
+                A system concept for tracking student
+                academic activities and progress.
+            </p>
+        </div>
+
+        <div class="project">
+            <small>PROJECT 04</small>
+            <h3>Web Development</h3>
+            <p>
+                Exploring website design, HTML, CSS,
+                and other web technologies.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <div class="section-label">04 — GET IN TOUCH</div>
+
+    <h2 class="section-title">Let's connect.</h2>
+
+    <p>
+        Thank you for visiting my portfolio.<br>
+        Feel free to connect with me!
+    </p>
+
+    <div class="contact-links">
+        <a href="mailto:your@email.com">EMAIL ME</a>
+        <a href="https://facebook.com/">FACEBOOK</a>
+        <a href="https://github.com/">GITHUB</a>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 GR N. SAGABAY | PERSONAL PORTFOLIO
+</footer>
+
+</body>
+</html>
